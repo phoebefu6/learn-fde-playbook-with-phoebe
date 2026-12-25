@@ -1,0 +1,13 @@
+{
+  "all clinics": {
+    "lines": 8,
+    "ask_by": "phone",
+    "must_have": {"scan": ["phone number", "signature", "blood test result"], "specialist": ["phone number", "signature"]}
+  },
+  "Mill Lane": {},
+  "Orchard Road": {
+    "lines": 3,
+    "ask_by": "email",
+    "must_have": {"scan": ["phone number", "signature", "weight"]}
+  }
+}

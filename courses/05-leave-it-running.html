@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 5 of 6. Hand a system over so that it works without you, check that people really use it, and serve a second clinic without a copy. Ends with a 25-minute Python drill.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Leave it running - learn fde playbook with phoebe">
+<meta property="og:description" content="Session 5 of 6. Hand a system over so that it works without you, check that people really use it, and serve a second clinic without a copy. Ends with a 25-minute Python drill.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-fde-playbook-with-phoebe/courses/05-leave-it-running.html">
+<!-- social:end -->
+<title>Session 5 · Leave it running - learn fde playbook with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-fde-playbook-with-phoebe</a> / Session 5 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">The FDE Playbook with Phoebe · Session 5 of 6</div>
+<h1>Leave it <span class="accent">running</span></h1>
+<p class="sub">In nine days you will be somewhere else. This session shows how to hand a system over, how to see if people really use it, and how to serve a second clinic without a copy.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced level</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · Own, use, repeat</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">Day 21. The list is right, and Mill Lane uses it every morning. Orchard Road wants it too, but they write emails in place of phone calls. On day 30 you leave for another customer. The operations manager asks: "And who do we call then?"</p><div class="callout win"><p><strong>★ What you walk out with.</strong> One program that serves two clinics, a handover page that somebody else has used, and a list of what your own company should learn from this project.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers ownership and a handover page</span><h2>Who owns it now?</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">&quot;The team&quot; owns nothing. A system needs a person who notices when it stops, who may change it, and who has time for it. Find that person on day 21, not on day 30.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four steps in the last nine days. First you do it and they watch. Then you do it together. Then they do it and you watch. In the end they do it alone, and you are not in the room.">
+<defs><filter id="saSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="saAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.saH{font:800 13px Inter,sans-serif;fill:#1B2038}.saS{font:400 12px Inter,sans-serif;fill:#1B2038}.saA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#saSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="70" width="180" height="80" rx="10" fill="#FFFFFF"/><rect x="240" y="70" width="180" height="80" rx="10" fill="#E6F8F0"/><rect x="450" y="70" width="180" height="80" rx="10" fill="#C3CCEA"/><rect x="660" y="70" width="180" height="80" rx="10" fill="#86DDB8"/><path d="M214 110 L235 110" marker-end="url(#saAr)"/><path d="M424 110 L445 110" marker-end="url(#saAr)"/><path d="M634 110 L655 110" marker-end="url(#saAr)"/></g>
+<text class="saA" x="30" y="48">DAY 21</text><text class="saA" x="796" y="48">DAY 29</text><text class="saH" x="46" y="102">You do it</text><text class="saS" x="46" y="124">they watch</text><text class="saH" x="256" y="102">Together</text><text class="saS" x="256" y="124">they ask, you answer</text><text class="saH" x="466" y="102">They do it</text><text class="saS" x="466" y="124">you watch, hands off</text><text class="saH" x="676" y="102">They do it alone</text><text class="saS" x="676" y="124">you are not in the room</text><text class="saS" x="30" y="190">In the third box, write down every question they ask. Each one is a line that is missing on your page.</text><text class="saS" x="30" y="212">If the first time they are alone is after you have left, you have not handed it over. You have only gone away.</text></svg><figcaption>🔍 Click to zoom - the handover is finished when the last box has happened once</figcaption></figure>
+<p><strong>Try it.</strong> You have nine days, and more ideas than time. Then you leave, and five things happen.</p>
+<div class="lp-box" id="leave-lab"></div>
+<details class="card" open><summary><span class="mode live">Live</span>A handover page that works<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Line on the page</th><th>A good version</th></tr><tr><td><strong>What does it do?</strong></td><td>One sentence that the front desk understands</td></tr><tr><td><strong>Is it working today?</strong></td><td>One command, and what a good answer looks like</td></tr><tr><td><strong>What if it is not?</strong></td><td>What I see, what it means, what I do. Three rows</td></tr><tr><td><strong>How do I change it?</strong></td><td>The exact steps, tried by somebody else</td></tr><tr><td><strong>What does it not do?</strong></td><td>&quot;It does not read scanned letters&quot;</td></tr><tr><td><strong>Whom do I ask, and until when?</strong></td><td>A name and a date</td></tr></table><p>One page. If it needs ten, make the system simpler, not the page longer.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Take away your own access<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Do it a few days before you leave, while you can still help. If something stops, it used your access, and you have found that out in time. The clinic should not have to remember it for you.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Runbooks for larger systems<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p><a href="https://phoebefu6.github.io/learn-runbooks-postmortems-with-phoebe/">Runbooks and Postmortems ↗</a> shows how to test a page with a planned failure.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers checking that it is really used</span><h2>Finished is not used</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">The program runs every morning, without errors. The list is printed. At Orchard Road, it goes straight into the bin. Your monitoring says that everything is fine.</p>
+<details class="card" open><summary><span class="mode live">Live</span>Count what people do, not what the program does<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Easy to count</th><th>Better</th></tr><tr><td><strong>The list was printed 15 times</strong></td><td>How many of the letters on it were called</td></tr><tr><td><strong>12 people have a login</strong></td><td>Who came back in the third week</td></tr><tr><td><strong>Everybody said it is useful</strong></td><td>What did they stop doing because of it?</td></tr></table><p>In the first week, people use new things because you are standing there. Look at the third week.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>When the number falls, go there<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Do not send a reminder. Sit at the front desk again, as on day 2. Usually there is a small and good reason: the list comes at 7:30, but the desk opens at 7:00. Or they write emails, and the list shows only phone numbers.</p></div></details>
+<div class="callout example"><span class="ex-pill">Real world</span><p><strong>The first number comes back.</strong> On day 5 you agreed on one number: letters with missing details wait 5 days, not 11. Show it on day 29, even if it is 7. &quot;7, and here is why&quot; is worth more than &quot;everybody is happy&quot;.</p></div>
+<details class="card"><summary><span class="mode self">Self-study</span>It is too early to know<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>After two weeks of use, many letters are still open. If you count only the finished ones, you count the quick ones. You know this trap from session 1. Say when the number will be fair, and who will look at it then.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers one program for many customers</span><h2>The second clinic</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">The quickest way to serve a second clinic is to copy the folder. It takes five minutes, and it costs you every time you repair something.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Above: a copy of the program for each clinic, which soon differ. Below: one program reads one settings file with a part for each clinic.">
+<defs><filter id="sbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="sbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.sbH{font:800 13px Inter,sans-serif;fill:#1B2038}.sbS{font:400 12px Inter,sans-serif;fill:#1B2038}.sbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#sbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="70" width="160" height="64" rx="10" fill="#FFFFFF"/><rect x="30" y="180" width="160" height="64" rx="10" fill="#FFFFFF"/><rect x="240" y="70" width="130" height="64" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><rect x="240" y="180" width="130" height="64" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><path d="M194 102 L235 102" marker-end="url(#sbAr)"/><path d="M194 212 L235 212" marker-end="url(#sbAr)"/><rect x="480" y="125" width="140" height="64" rx="10" fill="#C3CCEA"/><rect x="690" y="60" width="160" height="60" rx="10" fill="#E6F8F0"/><rect x="690" y="127" width="160" height="60" rx="10" fill="#E6F8F0"/><rect x="690" y="194" width="160" height="60" rx="10" fill="#E6F8F0" stroke-dasharray="7 6"/><path d="M624 150 L685 95" marker-end="url(#sbAr)"/><path d="M624 157 L685 157" marker-end="url(#sbAr)"/><path d="M624 166 L685 218" marker-end="url(#sbAr)"/></g>
+<text class="sbA" x="30" y="48">TWO COPIES</text><text class="sbA" x="480" y="48">ONE PROGRAM, ONE SETTINGS FILE</text><text class="sbH" x="46" y="98">Program</text><text class="sbS" x="46" y="118">repaired on Tuesday</text><text class="sbH" x="46" y="208">Copy</text><text class="sbS" x="46" y="228">still has the fault</text><text class="sbH" x="256" y="98">Mill Lane</text><text class="sbS" x="256" y="118">right list</text><text class="sbH" x="256" y="208">Orchard Road</text><text class="sbS" x="256" y="228">wrong list</text><text class="sbH" x="496" y="153">Program</text><text class="sbS" x="496" y="173">names no clinic</text><text class="sbH" x="706" y="86">Mill Lane</text><text class="sbS" x="706" y="106">nothing special</text><text class="sbH" x="706" y="153">Orchard Road</text><text class="sbS" x="706" y="173">email, 3 lines</text><text class="sbH" x="706" y="220">Station View</text><text class="sbS" x="706" y="240">next month</text></svg><figcaption>🔍 Click to zoom - a repair on the left has to be made twice, and one day somebody forgets</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>What belongs in the settings?<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Put it in the settings</th><th>Put it in the program</th></tr><tr><td><strong>What a person at the clinic could decide: how many lines, phone or email</strong></td><td>How a date is read</td></tr><tr><td><strong>What differs today: details needed for a scan</strong></td><td>What must be the same everywhere: a patient number is needed</td></tr><tr><td><strong>Names of clinics</strong></td><td>Never a clinic's name</td></tr></table><p>And refuse a setting that you do not know. If somebody writes <code>ask-by</code> in place of <code>ask_by</code>, the program should say so. Otherwise it quietly uses the phone.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>What to take home<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>You have seen something that your colleagues have not: a real customer, for 30 days. Write one page for your own product team:</p><ol><li>What did every step need that our product does not have?</li><li>What did I build that the next customer will need too?</li><li>What did the customer never use?</li></ol><p>Job postings for this role ask for it again and again: turn one project into something that others can repeat.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Do not build the machine for ten clinics<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>With two clinics, you know what differs between two clinics. A settings file with six lines is enough. A page where clinics change their own settings can wait until the fifth one asks.</p></div></details></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>One program, two clinics</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">Mill Lane and Orchard Road need different details, use different ways to ask, and have a different number of lines. Serve both with one program that does not contain a clinic's name. Then find out who has stopped using it. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="5" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>Look before you code (3 min).</strong> Open <code>starter/session-05/settings.json</code>. What is different at Orchard Road? What does a specialist letter need there?</p><div class="prompt-box good"><span class="label">★ Orchard Road's own part</span>"Orchard Road": {
+  "lines": 3,
+  "ask_by": "email",
+  "must_have": {"scan": ["phone number", "signature", "weight"]}
+}</div></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-05
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code>, one function at a time (17 min).</strong> <code>settings_for</code> is the important one. One of the tests adds a third clinic, and another looks for clinic names in your code.</p><div class="prompt-box good"><span class="label">★ The five functions</span>settings_for(clinic, settings)         common values, with the clinic's own on top
+missing(letter, rules)                 what this letter still needs
+call_list(letters, clinic, settings)   the lines for one front desk
+weekly_use(rows)                       called / on the list, for each week
+falling(use)                           clinics to visit before you leave</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code>. What happened at Orchard Road in the third week?</p><div class="prompt-box good"><span class="label">★ What you should see</span>Mill Lane
+  L-602 by phone: signature
+  L-616 by phone: signature
+  L-625 by phone: signature
+  L-612 by phone: signature
+  L-615 by phone: phone number
+  L-611 by phone: signature
+  L-630 by phone: signature, blood test result
+  L-601 by phone: phone number, blood test result
+  used: week of 01-18 87%, week of 01-25 80%, week of 02-01 90%
+
+Orchard Road
+  L-619 by email: phone number, signature, weight
+  L-623 by email: phone number
+  L-604 by email: weight
+  used: week of 01-18 73%, week of 01-25 53%, week of 02-01 0%
+
+visit before you leave: Orchard Road</div></div><div class="step"><p><strong>Add Station View (3 min).</strong> They want the list by email, with five lines, and they need no blood test result. Change only the settings. Say out loud whom you would ask before you do that. Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>Is this difference a decision or a mistake?</strong> Orchard Road's list for a scan does not mention a blood test result. In session 1, the nurse said that some scans are not safe without it. Do not correct the file yourself, and do not leave it. Ask the nurse, and write down who decided and when.</p></div><div class="callout tip"><p><strong>One good sentence for the manager.</strong> "At Mill Lane, nine of ten letters on the list are called. At Orchard Road it was 73% in the first week and zero in the third. I am going there tomorrow at 7, before they open. I would like to understand why before I change anything."</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def settings_for(clinic: str, settings: dict) -&gt; dict:
+    """The settings of "all clinics", with this clinic's own values on top. Do not change the input.
+
+    "must_have" is a dict: a clinic can replace the list for "scan" and keep the one for "specialist".
+    Unknown clinic: KeyError. A setting that "all clinics" does not have: ValueError("unknown setting: ask-by").
+    """
+    common, own = settings["all clinics"], settings[clinic]
+    for name in own:
+        if name not in common:
+            raise ValueError(f"unknown setting: {name}")
+    return {name: {**value, **own.get(name, {})} if isinstance(value, dict) else own.get(name, value) for name, value in common.items()}
+
+
+def missing(letter: dict, rules: dict) -&gt; list[str]:
+    """What this letter needs and does not have. rules come from settings_for. The order is the order in must_have."""
+    return [detail for detail in rules["must_have"][letter["wants"]] if detail not in letter["has"]]
+
+
+def call_list(letters: list[dict], clinic: str, settings: dict) -&gt; list[str]:
+    """Lines for this clinic's front desk, longest waiting first: "L-601 by phone: signature, weight".
+
+    Only this clinic's letters, only those with something missing, and not more than "lines" of them.
+    """
+    rules = settings_for(clinic, settings)
+    waiting = [(letter["received"], letter["id"], missing(letter, rules)) for letter in letters if letter["clinic"] == clinic]
+    return [f"{id} by {rules['ask_by']}: {', '.join(lost)}" for _, id, lost in sorted(waiting) if lost][:rules["lines"]]
+
+
+def weekly_use(rows: list[dict]) -&gt; dict[str, dict[str, float]]:
+    """{clinic: {Monday of the week: called / on the list}}. row["day"] is "2027-01-18", the numbers are text.
+
+    Add up the week first, then divide. Monday is text too, like "2027-01-18".
+    """
+    sums = {}
+    for row in rows:
+        day = date.fromisoformat(row["day"])
+        monday = date.fromordinal(day.toordinal() - day.weekday()).isoformat()
+        week = sums.setdefault(row["clinic"], {}).setdefault(monday, [0, 0])
+        week[0] += int(row["called"])
+        week[1] += int(row["on_list"])
+    return {clinic: {monday: called / shown for monday, (called, shown) in weeks.items()} for clinic, weeks in sums.items()}
+
+
+def falling(use: dict[str, dict[str, float]]) -&gt; list[str]:
+    """Clinics where the last week is below half of the first week. Visit these before you leave."""
+    return [clinic for clinic, weeks in use.items() if weeks[max(weeks)] &lt; weeks[min(weeks)] / 2]</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: how do you change a setting safely?<span class="mini">10 min</span><span class="caret">▶</span></summary><div class="body"><p>Write <code>what_changes(letters, clinic, old, new)</code>. It returns the lines that would appear on the list, and those that would go away, if the new settings were used.</p><p>Now somebody at the clinic can see the effect before it is live. Which mistakes would they notice with this, and which not?</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 6</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Do the AWS lab,</strong> <a href="aws-lab.html">Work as a guest</a>. You put the import from session 3 on AWS with little access, hand it over, and leave.</li><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Write a handover page</strong> for something that only you can do at work. Ask somebody to use it while you say nothing.</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 5 in your passport.</p><div class="quiz-q" data-answer="0"><p class="qtext">1 · When is a handover finished?</p><button class="qopt" type="button">A · When somebody else has done it alone, and you were not in the room</button><button class="qopt" type="button">B · When the document is complete</button><button class="qopt" type="button">C · When the customer has signed</button><button class="qopt" type="button">D · On day 30</button><p class="qwhy">Everything before that is a plan. The first time alone shows what the page forgot.</p></div><div class="quiz-q" data-answer="3"><p class="qtext">2 · The program has run for three weeks without an error. What do you know about its use?</p><button class="qopt" type="button">A · Everybody uses it</button><button class="qopt" type="button">B · At least half of the people use it</button><button class="qopt" type="button">C · It saves time</button><button class="qopt" type="button">D · Nothing yet</button><p class="qwhy">The program can print a list that nobody reads. Count what people do with it.</p></div><div class="quiz-q" data-answer="1"><p class="qtext">3 · A second clinic wants the same list with two small differences. What do you do?</p><button class="qopt" type="button">A · Copy the program and change the two places</button><button class="qopt" type="button">B · Put the two differences into the settings, and keep one program</button><button class="qopt" type="button">C · Tell them that it is not possible</button><button class="qopt" type="button">D · Build a page for all future clinics</button><p class="qwhy">With a copy, each repair has to be made twice. A page for all future clinics is a new project.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Job postings for forward deployed engineers: OpenAI, AWS, Anthropic</span><span class="note">All 46 mention something that others can reuse: patterns or playbooks. A rough count by script; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS IAM guide</span><span class="note">Taking a role away again. You try it in the lab; read 2026-12-25</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Contracts, support after the project, and who pays</span><span class="note">Not taught here. Settle it before day 21</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The clinics, letters and use are invented. Nothing here is medical advice</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 5 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>One owner</b><span>A name, with time for it. Not a team.</span></div><div class="cheat-item"><b>Alone once</b><span>Before you leave, not after.</span></div><div class="cheat-item"><b>One page</b><span>Tried by somebody who did not write it.</span></div><div class="cheat-item"><b>Third week</b><span>Count what people do, not what runs.</span></div><div class="cheat-item"><b>Settings, not copies</b><span>No clinic's name in the program.</span></div><div class="cheat-item"><b>Take it home</b><span>What will the next customer need too?</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>First the AWS lab, <a href="aws-lab.html">Work as a guest</a>: do the last three sessions on a real account. Then session 6, Tell the story: you have built something, and now you have to explain it to people who decide if you get the job.</p></div>
+<footer class="pagefoot"><span>Session 5 of 6 · learn-fde-playbook-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="04-the-bad-tuesday.html">← Prev: The bad Tuesday</a> &nbsp;·&nbsp; <a href="06-tell-the-story.html">Next: Tell the story →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/labs.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+ticket,shop,phone,bike,status,promised
+T-101,North,555 0142,red city bike,Ready,2027-02-05
+T-102,North,5550187,blue mountain bike,waiting for part,2027-02-03
+t-103,South,555-0113,green kids bike,in repair,2027-02-09
+T-104,South,,black racing bike,READY,2027-02-04
+T-105,North,555 0166,white city bike,in repair,04/02/2027
+T-105,North,555 0166,white city bike,ready ,2027-02-08
+T-106,South,555 0129,yellow cargo bike,picked up,2027-01-29
+T-107,North,555 0171,grey folding bike,wating for part,2027-01-28
+T-108,South,555 0155,red racing bike,in repair,
+T-109,North,555 0198,blue city bike,in repair,2027-02-12

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 1 of 6. Take a customer's request apart, spend the first three days well, and prove with their own data where the problem is. Ends with a 25-minute Python drill.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Find the real problem - learn fde playbook with phoebe">
+<meta property="og:description" content="Session 1 of 6. Take a customer's request apart, spend the first three days well, and prove with their own data where the problem is. Ends with a 25-minute Python drill.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-fde-playbook-with-phoebe/courses/01-find-the-real-problem.html">
+<!-- social:end -->
+<title>Session 1 · Find the real problem - learn fde playbook with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-fde-playbook-with-phoebe</a> / Session 1 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">The FDE Playbook with Phoebe · Session 1 of 6</div>
+<h1>Find <span class="accent">the real problem</span></h1>
+<p class="sub">A customer asks for AI on your first morning. This session shows how to find out in three days what is really wrong, and how to say it with their own numbers.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced level</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · Listen, watch, count</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">Doctors send letters to Brackenhall Clinics, a constructed group of four clinics, to ask for a scan or a visit to a specialist. It is your first morning there. The operations manager says: "We want AI to read our referral letters. Patients wait too long. Can you start today?" You have 30 days. You could build a letter reader in three of them.</p><div class="callout win"><p><strong>★ What you walk out with.</strong> One sentence that says what the real problem is, with numbers from the customer's own log, and a polite way to say it to the manager.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers the first conversation with a customer</span><h2>What did they really ask for?</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">Customers often bring a solution. They have thought about the problem for months, and they want to help you. Do not laugh at the solution, and do not start to build it. Take the sentence apart.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The manager's sentence has three parts. We want AI is a wish. To read our letters is a guess about the cause. Patients wait too long is the problem. The problem is checked first. Then the cause. The solution comes last.">
+<defs><filter id="saSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="saAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.saH{font:800 13px Inter,sans-serif;fill:#1B2038}.saS{font:400 12px Inter,sans-serif;fill:#1B2038}.saA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#saSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="70" width="240" height="70" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><rect x="320" y="70" width="240" height="70" rx="10" fill="#C3CCEA"/><rect x="610" y="70" width="240" height="70" rx="10" fill="#86DDB8"/><path d="M730 144 L730 199" marker-end="url(#saAr)"/><path d="M440 144 L440 199" marker-end="url(#saAr)"/><path d="M150 144 L150 199" marker-end="url(#saAr)"/><path d="M606 224 L560 224" marker-end="url(#saAr)"/><path d="M316 224 L272 224" marker-end="url(#saAr)"/></g>
+<text class="saH" x="48" y="100">"We want AI ..."</text><text class="saS" x="48" y="122">a wish for a solution</text><text class="saH" x="338" y="100">"... to read our letters."</text><text class="saS" x="338" y="122">a guess about the cause</text><text class="saH" x="628" y="100">"Patients wait too long."</text><text class="saS" x="628" y="122">the problem</text><text class="saA" x="30" y="48">WHAT THE MANAGER SAID</text><text class="saH" x="628" y="220">1. How long? For whom?</text><text class="saS" x="628" y="240">What would be good enough?</text><text class="saH" x="338" y="220">2. Where do they wait?</text><text class="saS" x="338" y="240">And why there?</text><text class="saH" x="48" y="220">3. What would help?</text><text class="saS" x="48" y="240">Perhaps AI, perhaps a form</text></svg><figcaption>🔍 Click to zoom - the sentence starts with the solution, so read it from the other end</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>Ask about the problem, not about AI<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Ask</th><th>Because</th></tr><tr><td><strong>&quot;When did a patient last wait too long? What happened?&quot;</strong></td><td>A real case is easier to talk about than &quot;usually&quot;</td></tr><tr><td><strong>&quot;What would be good enough?&quot;</strong></td><td>Without a number, you never finish</td></tr><tr><td><strong>&quot;What have you already tried?&quot;</strong></td><td>You learn what failed, and who was there</td></tr><tr><td><strong>&quot;Who will be unhappy if this changes?&quot;</strong></td><td>You will meet them later. Better in week one</td></tr></table><p>Then say the problem back in your own words, and ask: &quot;Did I understand that correctly?&quot;</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Respect the guess, and check it<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>The manager says that reading is slow. This is a good guess, from somebody who knows the clinic. Write it down exactly as they said it, next to one question: how would we see that in the data?</p><p>If the guess is right, you have proof. If it is wrong, you have saved 30 days.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>More about the first meeting<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p><a href="https://phoebefu6.github.io/learn-asking-right-questions-as-ai-with-phoebe/">Asking the Right Questions as an AI Developer ↗</a> covers the meeting itself, question by question. <a href="https://phoebefu6.github.io/learn-stakeholder-management-with-phoebe/">Stakeholder Management ↗</a> shows how to find out who really decides.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers the first three days</span><h2>Six half days</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">You cannot do everything in three days. Some things look like progress, and teach you nothing. Others take ten minutes, but only work if you do them first.</p>
+<p><strong>Try it.</strong> Fill the three days. Can you answer all four questions at the end?</p>
+<div class="lp-box" id="days-lab"></div>
+<details class="card" open><summary><span class="mode live">Live</span>Ask for access on the first morning<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Access to data often needs a form, a signature and a person who is away on Fridays. So ask first, and ask for little: read only, one table, no names. Do the talking while you wait.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Sit next to somebody and watch<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Do</th><th>Do not</th></tr><tr><td><strong>Ask to see the next real letter, from start to end</strong></td><td>Ask how it works in general</td></tr><tr><td><strong>Note what they do at each step, and what they wait for</strong></td><td>Suggest improvements</td></tr><tr><td><strong>Look for the paper, the notes and the private spreadsheet</strong></td><td>Laugh at the private spreadsheet. It does a job that your system will need to do</td></tr><tr><td><strong>Ask: &quot;What do you do when something is missing?&quot;</strong></td><td>Watch only the easy cases</td></tr></table><p>People describe the rule. Watching shows you the exceptions, and those can cost the most time.</p></div></details>
+<div class="callout example"><span class="ex-pill">Real world</span><p><strong>The early demo is a trap.</strong> An AI demo on day two makes everybody happy. After that, the project is a letter reader, whatever the log says. Show a demo when you know which problem it solves.</p></div>
+<details class="card"><summary><span class="mode self">Self-study</span>Is it safe to look?<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Referral letters are medical records. Before you read one, ask who may allow it, and if a copy without names is enough. Do not take data to your own laptop, and do not paste a letter into an AI tool that the clinic has not approved.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers evidence from the customer's own data</span><h2>Count the waiting, then disagree</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">Most work spends its time waiting. A letter takes minutes to type and days to reach the next desk. So do not ask how long the work takes. Ask how long the letter waits before each step.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Letter 17 arrived on 5 November. It waited 7 days to be typed. Typing took a few minutes. Then it waited 2 days to be booked. In total, 9 days.">
+<defs><filter id="sbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="sbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.sbH{font:800 13px Inter,sans-serif;fill:#1B2038}.sbS{font:400 12px Inter,sans-serif;fill:#1B2038}.sbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#sbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="84" width="120" height="60" rx="10" fill="#FFFFFF"/><rect x="500" y="84" width="120" height="60" rx="10" fill="#C3CCEA"/><rect x="730" y="84" width="120" height="60" rx="10" fill="#86DDB8"/><path d="M154 114 L495 114" marker-end="url(#sbAr)"/><path d="M624 114 L725 114" marker-end="url(#sbAr)"/></g>
+<text class="sbA" x="30" y="48">LETTER 17, THE ONE THE MANAGER REMEMBERS</text><text class="sbH" x="46" y="110">Arrives</text><text class="sbS" x="46" y="130">5 November</text><text class="sbH" x="516" y="110">Typed</text><text class="sbS" x="516" y="130">12 November</text><text class="sbH" x="746" y="110">Booked</text><text class="sbS" x="746" y="130">14 November</text><text class="sbA" x="290" y="102">7 DAYS</text><text class="sbA" x="648" y="102">2 DAYS</text><text class="sbS" x="30" y="188">This story is true, and it is about typing. Is it also true for the other 299 letters?</text><text class="sbS" x="30" y="210">One letter is a story. You need all of them to know where the days go.</text></svg><figcaption>🔍 Click to zoom - a few minutes of work, and nine days of waiting</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>Three ways to fool yourself<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Trap</th><th>What happens</th><th>Do this</th></tr><tr><td><strong>You count only finished letters</strong></td><td>The worst ones are still open, so they are missing from the average</td><td>List the open ones too, with their age</td></tr><tr><td><strong>You read the average only</strong></td><td>A few letters wait very long, and most do not</td><td>Count the letters at each step, not only the days</td></tr><tr><td><strong>Two systems write dates differently</strong></td><td>02/11 becomes 11 February, and nothing fails</td><td>Check one letter by hand, from start to end</td></tr></table></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Ask what the best case would be<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Before you build something, take that wait away in the data and work out the average again. If typing took no time at all, how much sooner would a patient have an appointment? If the answer is &quot;one day&quot;, a perfect letter reader saves one day.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>How to disagree politely<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><div class='prompt-box good'><span class='label'>★ Four sentences</span>You were right that patients wait too long.
+I followed 300 letters through your log.
+Most of the days are not lost where we both expected.
+May I show you three letters?</div><p>Say it to the manager alone first, not in a meeting. Nobody likes to learn in front of others that their idea was wrong.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>And if they still want the letter reader?<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Perhaps there is a reason you do not know. Ask for it. If it is their decision, write down what you found and what you expect it to save. Then look for a first step that serves both: for example, a reader that checks if something is missing. Session 2 cuts that down to 30 days.</p></div></details></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>Find where 300 letters wait</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">You get the clinic's log of 300 letters, as two systems wrote it. The manager believes that typing is the problem. Find out. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="1" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>Look before you code (3 min).</strong> Open <code>starter/session-01/letters.csv</code> and search for <code>L-017</code>. Follow it by hand, from the first step to the last. Which of its dates could you read wrongly?</p><div class="prompt-box good"><span class="label">★ One letter, in the order of the file</span>letter,time,step,note
+L-017,14/11/2026 09:10,Booked ,
+L-017,12/11/2026 09:10,typed in,
+L-017,2026-11-05 09:10,received,</div></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-01
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code>, one function at a time (17 min).</strong> Start at the top, because later functions use earlier ones. In <code>waits</code>, remember that most letters are never sent back to a doctor.</p><div class="prompt-box good"><span class="label">★ The five functions</span>read_time(text)                   two ways to write a time
+timelines(rows)                   {letter: {step: time}}, each step once
+waits(line)                       days before each step
+average_days(lines, without)      booked letters, with or without one wait
+still_open(lines, today)          not booked, the longest wait first</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code>. Was the manager right? Now look at the open letters. Where are they stuck?</p><div class="prompt-box good"><span class="label">★ What you should see</span>300 letters, 247 booked. Average: 7.4 days
+
+waiting               letters  days each  all days  without it
+to be typed               247        1.3       17%         6.1
+to be checked              67        1.6        6%         7.0
+for missing details        67       11.1       41%         4.4
+to be booked              247        2.7       36%         4.7
+
+not booked yet: 53. Last step: asked 46, complete 4, typed 3
+longest: L-272, 63 days, last step: asked
+open for more than 30 days: 11
+missing: blood test result 68, phone number 31, signature 18</div></div><div class="step"><p><strong>Tell the manager (3 min).</strong> Out loud, in under a minute. Start with what they got right. Use two numbers, not ten. Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good answer.</strong> "You are right that patients wait too long, and that letters wait to be typed. That is about one day each. If we remove it completely, the average goes from 7.4 days to 6.1. But some letters lack something, usually a blood test result. Those wait 11 more days for an answer from the doctor. And 46 of the 53 letters that are still open are stuck at exactly that point. May I show you three of them? I think the first step is to notice what is missing on the day the letter arrives."</p></div><div class="callout tip"><p><strong>Was the manager wrong?</strong> Only about the place. AI that reads letters could still help. But its job would be to notice what is missing, not to type faster. A one-page list for the doctors might do the same without any AI. You need both ideas for session 2.</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def read_time(text: str) -&gt; datetime:
+    """Read both ways of writing a time: "2026-11-02 09:30" and "02/11/2026 09:30" (day first)."""
+    return datetime.strptime(text.strip(), "%d/%m/%Y %H:%M" if "/" in text else "%Y-%m-%d %H:%M")
+
+
+def timelines(rows: list[dict]) -&gt; dict:
+    """{letter: {step: time}}. Clean the step names, and keep the earliest time if a step was saved twice."""
+    found = {}
+    for row in rows:
+        name = row["step"].strip().lower()
+        step, when = NAMES.get(name, name), read_time(row["time"])
+        steps = found.setdefault(row["letter"], {})
+        steps[step] = min(when, steps.get(step, when))
+    return found
+
+
+def waits(line: dict) -&gt; dict:
+    """Days before each step, counted from the step before it: {"typed": 1.5, "booked": 2.0}.
+
+    Skip the steps that this letter does not have. "received" is the start, so it has no wait.
+    """
+    have = [step for step in STEPS if step in line]
+    return {step: (line[step] - line[before]).total_seconds() / 86400 for before, step in zip(have, have[1:])}
+
+
+def average_days(lines: dict, without: str | None = None) -&gt; float:
+    """Average days from received to booked, for booked letters only.
+
+    With `without`, leave out the wait before that step. This is the best case, if that wait were gone.
+    """
+    totals = [sum(days for step, days in waits(line).items() if step != without) for line in lines.values() if "booked" in line]
+    return sum(totals) / len(totals)
+
+
+def still_open(lines: dict, today: datetime) -&gt; list[tuple]:
+    """Letters that are not booked: (letter, last step, days since it was received). The longest wait comes first."""
+    found = [(letter, [step for step in STEPS if step in line][-1], (today - line["received"]).total_seconds() / 86400)
+             for letter, line in lines.items() if "booked" not in line]
+    return sorted(found, key=lambda item: -item[2])</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: how much do the open letters hide?<span class="mini">10 min</span><span class="caret">▶</span></summary><div class="body"><p>The average of 7.4 days leaves out 53 letters. Take only the letters that arrived before 1 December. How many of them are booked? How old are the others today?</p><p>Then find a fair sentence for the manager, such as: &quot;Of the letters from November, X in 100 were booked within two weeks.&quot; Letters that are still open count as not booked. This number cannot hide them.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 2</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Do it once with an AI assistant.</strong> Give it the file and the manager's sentence only. Does it tell you about the open letters, or do you have to ask?</li><li><strong>Take one request from your own work.</strong> Split it into wish, guess and problem. Write one question for each.</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 1 in your passport.</p><div class="quiz-q" data-answer="1"><p class="qtext">1 · A customer says: "We need a chatbot, because our staff cannot find documents." Which part is the problem?</p><button class="qopt" type="button">A · They need a chatbot</button><button class="qopt" type="button">B · Staff cannot find documents</button><button class="qopt" type="button">C · The documents are old</button><button class="qopt" type="button">D · Nobody has built a chatbot yet</button><p class="qwhy">The chatbot is a solution. Staff who cannot find documents are the problem, and you can measure that. Then ask why they cannot find them.</p></div><div class="quiz-q" data-answer="3"><p class="qtext">2 · The average time for finished requests went down this month. What do you check before you celebrate?</p><button class="qopt" type="button">A · The colour of the chart</button><button class="qopt" type="button">B · If the team worked longer hours</button><button class="qopt" type="button">C · The average of last year</button><button class="qopt" type="button">D · How many requests are still open, and how old they are</button><p class="qwhy">If the difficult ones are still open, they are not in the average. It can go down while the oldest requests get older.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">3 · It is your first morning. You need the log, and IT answers slowly. What do you do first?</p><button class="qopt" type="button">A · Ask for access, then talk to people while you wait</button><button class="qopt" type="button">B · Talk to everybody, then ask for access</button><button class="qopt" type="button">C · Build a demo with invented data</button><button class="qopt" type="button">D · Ask the manager to describe the log</button><p class="qwhy">Things that depend on other people come first, because their waiting time can run while you do something else.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Job postings for forward deployed engineers: OpenAI, AWS, Anthropic</span><span class="note">Finding the problem, scoping, and unclear requests appear in many of the 46 postings; read 2026-12-25</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Following work step by step, and measuring the waiting</span><span class="note">A common method in process improvement, often called value stream mapping. Only the idea is used here</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">The first meeting, and who decides</span><span class="note">See Asking the Right Questions as an AI Developer, and Stakeholder Management</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The people, letters, dates and numbers are invented. Nothing here is medical advice</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 1 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>Wish, guess, problem</b><span>Take the request apart. Start with the problem.</span></div><div class="cheat-item"><b>Access first</b><span>Ask on the first morning. It takes days.</span></div><div class="cheat-item"><b>Watch one real case</b><span>From start to end, with the exceptions.</span></div><div class="cheat-item"><b>Measure the waiting</b><span>Not the work. Days are lost between the steps.</span></div><div class="cheat-item"><b>Open ones count too</b><span>The average of finished cases hides the worst.</span></div><div class="cheat-item"><b>Best case</b><span>If this wait were gone, what would change?</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>Cut it to 30 days. The manager agrees with you, and has seven more ideas. Next, you choose what goes into the first release, write down what stays out, and work out how often your plan would be ready in time.</p></div>
+<footer class="pagefoot"><span>Session 1 of 6 · learn-fde-playbook-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="../index.html">← Course home</a> &nbsp;·&nbsp; <a href="02-cut-it-to-30-days.html">Next: Cut it to 30 days →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/s01-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: What Brackenhall gives to a visiting engineer. The customer owns this file. Lab for The FDE Playbook.
+
+Parameters:
+  ExternalId:
+    Type: String
+    Default: brackenhall-letters-7c1f
+    Description: Made by the engineer's company. A different one for each customer. It is not a secret
+  GuestAccess:
+    Type: String
+    AllowedValues: ["yes", "no"]
+    Default: "yes"
+    Description: Choose no on the engineer's last day
+
+Conditions:
+  GuestIsHere: !Equals [!Ref GuestAccess, "yes"]
+
+Resources:
+  # ---- the engineer puts new code here ----
+  Code:
+    Type: AWS::S3::Bucket
+    Properties: { BucketName: !Sub "brackenhall-code-${AWS::AccountId}" }
+
+  # ---- 1. the engineer: may start a deployment of one stack, and little else ----
+  GuestRole:
+    Type: AWS::IAM::Role
+    Condition: GuestIsHere
+    Properties:
+      RoleName: brackenhall-guest
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            # In real life, this is the account number of the engineer's company
+            Principal: { AWS: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:root" }
+            Action: sts:AssumeRole
+            Condition: { StringEquals: { "sts:ExternalId": !Ref ExternalId } }
+      Policies:
+        - PolicyName: guest
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: UploadCode
+                Effect: Allow
+                Action: [s3:PutObject, s3:GetObject]
+                Resource: !Sub "${Code.Arn}/*"
+              - Sid: DeployOneStack
+                Effect: Allow
+                Action: [cloudformation:CreateChangeSet, cloudformation:DescribeChangeSet, cloudformation:ExecuteChangeSet,
+                         cloudformation:DeleteChangeSet, cloudformation:DescribeStacks, cloudformation:DescribeStackEvents,
+                         cloudformation:GetTemplateSummary]
+                Resource: !Sub "arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/brackenhall-letters/*"
+              # ---- add what the engineer asks for below this line, one statement at a time ----
+
+  # ---- 2. CloudFormation: builds the app. It can create no roles, and it cannot read letters ----
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: brackenhall-deploy
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{ Effect: Allow, Principal: { Service: cloudformation.amazonaws.com }, Action: sts:AssumeRole }]
+      Policies:
+        - PolicyName: deploy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub "${Code.Arn}/*"
+              - Effect: Allow
+                Action: ["s3:CreateBucket", "s3:DeleteBucket", "s3:ListBucket", "s3:GetBucket*", "s3:PutBucket*", "s3:GetLifecycleConfiguration",
+                         "s3:PutLifecycleConfiguration", "s3:GetEncryptionConfiguration", "s3:PutEncryptionConfiguration"]
+                Resource: !Sub "arn:${AWS::Partition}:s3:::brackenhall-letters-${AWS::AccountId}"
+              - Effect: Allow
+                Action: ["dynamodb:CreateTable", "dynamodb:UpdateTable", "dynamodb:DeleteTable", "dynamodb:Describe*", "dynamodb:ListTagsOfResource",
+                         "dynamodb:TagResource", "dynamodb:GetResourcePolicy"]
+                Resource: !Sub "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/brackenhall-letters"
+              - Effect: Allow
+                Action: "lambda:*"
+                Resource: !Sub "arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:brackenhall-letters"
+              - Effect: Allow
+                Action: ["logs:CreateLogGroup", "logs:DeleteLogGroup", "logs:PutRetentionPolicy", "logs:DeleteRetentionPolicy", "logs:TagResource",
+                         "logs:ListTagsForResource", "logs:GetDataProtectionPolicy"]
+                Resource: !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/brackenhall-letters/*"
+              - Effect: Allow
+                Action: ["logs:DescribeLogGroups", "logs:DescribeIndexPolicies", "logs:DescribeResourcePolicies"]
+                Resource: "*"
+              - Effect: Allow
+                Action: [iam:PassRole, iam:GetRole]
+                Resource: !GetAtt ImporterRole.Arn
+
+  # ---- 3. the app itself: reads new files, saves letters, writes its log ----
+  ImporterRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: brackenhall-importer
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{ Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: sts:AssumeRole }]
+      Policies:
+        - PolicyName: importer
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub "arn:${AWS::Partition}:s3:::brackenhall-letters-${AWS::AccountId}/incoming/*"
+              - Effect: Allow
+                Action: dynamodb:PutItem
+                Resource: !Sub "arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/brackenhall-letters"
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/brackenhall-letters/*"

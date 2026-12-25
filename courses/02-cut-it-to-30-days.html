@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 2 of 6. Break a vague request down, agree one number for success, and write down what stays out. Ends with a drill that runs your plan 1,000 times.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Cut it to 30 days - learn fde playbook with phoebe">
+<meta property="og:description" content="Session 2 of 6. Break a vague request down, agree one number for success, and write down what stays out. Ends with a drill that runs your plan 1,000 times.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-fde-playbook-with-phoebe/courses/02-cut-it-to-30-days.html">
+<!-- social:end -->
+<title>Session 2 · Cut it to 30 days - learn fde playbook with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-fde-playbook-with-phoebe</a> / Session 2 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">The FDE Playbook with Phoebe · Session 2 of 6</div>
+<h1>Cut it <span class="accent">to 30 days</span></h1>
+<p class="sub">Seven good ideas, one engineer, six weeks. This session shows how to choose what comes first, how to write down what stays out, and how sure you can be.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced level</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · Break down, choose, guess</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">The operations manager looks at your numbers and agrees: the worst wait is for missing details. Then the ideas come. AI for scanned letters. Text messages. A dashboard. The other three clinics. There are seven, and each one is reasonable. It is day 4, and you have until day 30, in working days.</p><div class="callout win"><p><strong>★ What you walk out with.</strong> A first release that fits on half a page, and a number that says how often your plan would be ready in time.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers breaking down a vague request</span><h2>Cut along the problem</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">You can cut a project into screens, services or models. But then the first piece helps nobody until the last piece is there. Cut along the problem, so that each piece shortens somebody's wait.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The wait of 7.4 days on average has four parts. Typing takes 1.3 days, checking 1.6 days and missing details 11.1 days, for 117 of 300 letters, and booking 2.7 days. The first release works on missing details only.">
+<defs><filter id="saSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="saAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.saH{font:800 13px Inter,sans-serif;fill:#1B2038}.saS{font:400 12px Inter,sans-serif;fill:#1B2038}.saA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#saSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="80" width="190" height="84" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><rect x="240" y="80" width="190" height="84" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><rect x="450" y="80" width="190" height="84" rx="10" fill="#86DDB8"/><rect x="660" y="80" width="190" height="84" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><path d="M545 200 L545 169" marker-end="url(#saAr)"/></g>
+<text class="saA" x="30" y="48">PATIENTS WAIT TOO LONG. WHERE?</text><text class="saH" x="46" y="106">To be typed</text><text class="saS" x="46" y="128">1.3 days</text><text class="saS" x="46" y="148">every letter</text><text class="saH" x="256" y="106">To be checked</text><text class="saS" x="256" y="128">1.6 days</text><text class="saS" x="256" y="148">117 of 300 letters</text><text class="saH" x="466" y="106">For missing details</text><text class="saS" x="466" y="128">11.1 days</text><text class="saS" x="466" y="148">117 of 300 letters</text><text class="saH" x="676" y="106">To be booked</text><text class="saS" x="676" y="128">2.7 days</text><text class="saS" x="676" y="148">every letter</text><text class="saH" x="450" y="222">The first release works here</text></svg><figcaption>🔍 Click to zoom - break the problem down by where the days go, not by technology</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>From a wish to a piece of work<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Ask</th><th>For this project</th></tr><tr><td><strong>Which part hurts most?</strong></td><td>Missing details. 11 days, and 46 letters are still stuck there</td></tr><tr><td><strong>What is the smallest thing that helps?</strong></td><td>A list each morning: which letters lack something, oldest first</td></tr><tr><td><strong>Who does something differently on Monday?</strong></td><td>The front desk. They call the first eight on the list</td></tr><tr><td><strong>What must be true first?</strong></td><td>IT gives access, and the old system can export its letters</td></tr></table><p>If nobody does anything differently on Monday, you have cut a piece of technology, not a piece of the problem.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>One number for success<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Agree it before you build: &quot;Letters with missing details wait 5 days, not 11.&quot; It comes from their own log, it can fail, and both of you can check it.</p><p>&quot;Better&quot; and &quot;faster&quot; are not numbers. &quot;The AI is 95% right&quot; is one, but no patient notices it.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Writing the full requirements<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p><a href="https://phoebefu6.github.io/learn-requirements-specs-with-phoebe/">Requirements and Specs ↗</a> shows how to write stories and acceptance tests. For 30 days, half a page is often enough to begin.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers a first release, and what stays out</span><h2>Write down what you will not do</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">Most projects are not late because somebody works slowly. They are late because nobody wrote down what stays out. So every new idea seems to be part of the plan.</p>
+<p><strong>Try it.</strong> The plan begins with three ideas, and with a new wish on day 12. How often is it ready in time? Repair it.</p>
+<div class="lp-box" id="plan-lab"></div>
+<details class="card" open><summary><span class="mode live">Live</span>Half a page that you both agree on<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><div class='prompt-box good'><span class='label'>★ The first release</span>In use by day 20:  a daily list of letters with something missing,
+                   a same-day message to the doctor, a one-page form
+Success:           letters with missing details wait 5 days, not 11
+We measure it:     every Friday, from your own log
+Not in this release: reading scanned letters with AI, text messages,
+                   status online, dashboard, the other three clinics
+We decide again:   on day 21, with the numbers</div><p>The list of what stays out is the most useful part. Read it out loud together. If the manager says &quot;Wait, I thought...&quot;, you have saved yourself a bad week.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>When a new wish arrives<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>You can say</th><th>When</th></tr><tr><td><strong>&quot;Yes, in place of this one. Which matters more to you?&quot;</strong></td><td>It is important, and something of the same size can go</td></tr><tr><td><strong>&quot;After day 30. I have written it down&quot;</strong></td><td>It is a good idea, and nobody waits longer without it</td></tr><tr><td><strong>&quot;Yes, today&quot;</strong></td><td>It takes less than an hour, and it is not the third one this week</td></tr></table><p>The customer chooses between two things. That is easier for both of you than a no.</p></div></details>
+<div class="callout example"><span class="ex-pill">Real world</span><p><strong>In use by day 20, not by day 30.</strong> The problems appear when people use it. If the first real day is day 30, you will not be there when they do. So the building ends early, on purpose.</p></div></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers how sure you are, and saying it</span><h2>A date is a guess with a chance</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">You think: 1.5 days, 3 days, 2 days, 1 day, 1 day. You put them in a row and promise the result. But a task rarely finishes much earlier than you think, and sometimes much later. So the sum is too kind to you.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="If every guess is right, the plan is ready on day 7. Half of 1,000 runs are ready by day 8.8. Nine of ten are ready by day 11.6. The deadline is day 15.">
+<defs><filter id="sbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="sbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.sbH{font:800 13px Inter,sans-serif;fill:#1B2038}.sbS{font:400 12px Inter,sans-serif;fill:#1B2038}.sbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#sbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 120 L840 120"/><path d="M40 108 L40 132"/><path d="M413 108 L413 132"/><path d="M509 108 L509 132"/><path d="M659 108 L659 132"/><path d="M840 96 L840 144" stroke-width="4"/></g>
+<text class="sbA" x="30" y="44">READY ON DAY</text><text class="sbH" x="399" y="92">7</text><text class="sbS" x="399" y="158">every guess</text><text class="sbS" x="399" y="176">is right</text><text class="sbH" x="495" y="92">8.8</text><text class="sbS" x="495" y="158">half of</text><text class="sbS" x="495" y="176">the runs</text><text class="sbH" x="645" y="92">11.6</text><text class="sbS" x="645" y="158">9 of 10</text><text class="sbS" x="645" y="176">runs</text><text class="sbH" x="810" y="92">15</text><text class="sbS" x="810" y="158">the</text><text class="sbS" x="810" y="176">deadline</text><text class="sbS" x="30" y="158">start</text><text class="sbS" x="30" y="212">The first number is the one that people put into an email.</text></svg><figcaption>🔍 Click to zoom - the plan with only the musts, in working days after day 5</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>Three guesses for each task<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Ask: how long if all goes well, how long most likely, and how long if it goes badly? The third number starts the useful conversation: &quot;Why nine days for the access?&quot; &quot;Because last time, the person who signs was on holiday.&quot;</p><p>Then let a program throw the dice 1,000 times. You build that in the drill.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>The order is free time<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>While IT decides, you wait. Unless you do the work that needs no access: check letters by hand, write the form, build the list with invented letters.</p><p>In the drill's plan, only the order of two tasks makes the difference between 90 and 64 good runs in 100.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>How to say it to the manager<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>&quot;I am confident about day 20 with these three things. I am not confident with four.&quot; Say what could make it late, and who can help: &quot;The largest risk is the access. Could you ask IT today?&quot;</p><p>Do not hide free days inside your guesses. Show them. Hidden ones are found, and then nobody trusts the rest.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>A two-week version<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p><a href="https://phoebefu6.github.io/learn-ship-first-data-product-with-phoebe/">Ship Your First Data Product ↗</a> cuts a project inside your own company to two weeks.</p></div></details></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>How often is your plan ready in time?</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">You get a plan with five tasks that must be done, and the manager's seven ideas. Each has three guesses. Find the best first release for a deadline of 15 working days, from day 6 to day 20. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="2" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>Look before you code (3 min).</strong> Open <code>starter/session-02/plan.json</code>. Which tasks can run at the same time? On paper, work out the day when the five musts are done, if every likely guess is right.</p><div class="prompt-box good"><span class="label">★ One task</span>{"name": "IT approves the access", "who": "them", "days": [1, 3, 9], "after": []}</div></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-02
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code>, one function at a time (17 min).</strong> The most difficult one is <code>finish_day</code>. Remember that you can do only one task at a time, but IT can work while you do.</p><div class="prompt-box good"><span class="label">★ The five functions</span>guess(task, rng)                    one possible length
+finish_day(tasks, lengths)          the day when everything is done
+simulate(tasks, times, seed)        many finish days, sorted
+chance(days, deadline)              share that is ready in time
+best_release(must, ideas, ...)      most days saved, and ready often enough</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code>. Look at the ideas that save no days. How much do they cost?</p><div class="prompt-box good"><span class="label">★ What you should see</span>only the musts, if every guess is right: day 7.0
+only the musts, 1,000 runs: ready in 100%. Half are ready by day 8.8, 9 of 10 by day 11.6
+
+add one idea                       ready  days saved
+AI reads scanned letters             23%         1.2
+Same-day message to the doctor       96%         1.5
+One-page form for doctors            99%         0.8
+Doctors see the status online        12%         0.4
+Text messages to patients            74%         0.0
+Dashboard for the manager            86%         0.0
+The other three clinics              55%         0.3
+all seven                             0%         4.2
+
+first release: the musts + Same-day message to the doctor + One-page form for doctors
+ready in 90% of the runs, saves about 2.3 days for each letter</div></div><div class="step"><p><strong>Tell the manager (3 min).</strong> Out loud: what is in, what is out, how sure are you, and what do you need from them this week? Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good answer.</strong> "By day 20, the front desk has a list of letters that lack something, the doctor gets a message on the same day, and there is a one-page form. I expect that to save about two days for each letter. In 1,000 tries, this plan was ready in time in about 900. If I add the AI for scanned letters, that falls to almost none. So it stays on the list for day 21. The largest risk is the access from IT. Could you call them today?"</p></div><div class="callout tip"><p><strong>Where do the days saved come from?</strong> They are guesses too, made with the front desk in ten minutes. That is good enough to choose what comes first. It is not good enough to promise. Measure it when people use it.</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def guess(task: dict, rng: random.Random) -&gt; float:
+    """One possible length for this task. task["days"] is [best, likely, worst].
+
+    Use rng.triangular(low, high, mode). Careful: the likely value comes last there.
+    """
+    best, likely, worst = task["days"]
+    return rng.triangular(best, worst, likely)
+
+
+def finish_day(tasks: list[dict], lengths: list[float]) -&gt; float:
+    """The day when everything is done, if the tasks take these lengths. Work through the tasks in order.
+
+    A task starts when every task in its "after" list is done. If "who" is "you", it also waits until you are free:
+    you can do only one task at a time. Tasks of "them" can run at the same time as yours. No "after" means [].
+    """
+    done, free = {}, 0.0
+    for task, length in zip(tasks, lengths):
+        start = max([done[name] for name in task.get("after", [])], default=0.0)
+        if task["who"] == "you":
+            start = max(start, free)
+            free = start + length
+        done[task["name"]] = start + length
+    return max(done.values())
+
+
+def simulate(tasks: list[dict], times: int = 1000, seed: int = 7) -&gt; list[float]:
+    """Run the plan many times with new guesses. Return all finish days, smallest first. Same seed, same answer."""
+    rng = random.Random(seed)
+    return sorted(finish_day(tasks, [guess(task, rng) for task in tasks]) for _ in range(times))
+
+
+def chance(days: list[float], deadline: float) -&gt; float:
+    """The share of runs that are ready on or before the deadline, from 0 to 1."""
+    return sum(day &lt;= deadline for day in days) / len(days)
+
+
+def best_release(must: list[dict], ideas: list[dict], deadline: float, enough: float) -&gt; list[str]:
+    """Names of the ideas to add: the group that saves the most days, and is still ready often enough.
+
+    Try every group of ideas, also the empty one. Put the ideas before the last task, which is the nurse's test,
+    and let that test wait for them too. If two groups save the same, take the one that is ready more often.
+    """
+    options = []
+    for size in range(len(ideas) + 1):
+        for group in combinations(ideas, size):
+            names = [idea["name"] for idea in group]
+            ready = chance(simulate(with_ideas(must, group)), deadline)
+            if ready &gt;= enough:
+                options.append((sum(idea["saves"] for idea in group), ready, names))
+    return max(options)[2] if options else []
+
+
+# ---- given: you do not need to change this part ----
+with_ideas = lambda must, group: [*must[:-1], *group, {**must[-1], "after": must[-1].get("after", []) + [i["name"] for i in group]}]</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: which task should you worry about?<span class="mini">10 min</span><span class="caret">▶</span></summary><div class="body"><p>Make one task certain: set its three guesses to the likely one. Run the plan again. Do this for each task of the first release. Which one improves your chance most?</p><p>That is the task to talk about with the manager. It is often not the one with the most code.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 3</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Do it once with an AI assistant.</strong> Check one thing in its code: can you do two of your own tasks at the same time?</li><li><strong>Write the half page</strong> for a project of your own. Read the part about what stays out to somebody who is waiting for it.</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 2 in your passport.</p><div class="quiz-q" data-answer="3"><p class="qtext">1 · Your five tasks take 7 days, if every likely guess is right. What do you tell the customer?</p><button class="qopt" type="button">A · Day 7</button><button class="qopt" type="button">B · Day 6, to look good</button><button class="qopt" type="button">C · Nothing, until it is done</button><button class="qopt" type="button">D · A later day, and how sure you are</button><p class="qwhy">Tasks rarely finish much earlier and sometimes finish much later. In the drill, half of the runs needed more than 8.8 days.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">2 · On day 12, the director asks for a report. It is useful, and it takes two days. What is a good answer?</p><button class="qopt" type="button">A · "It can replace the form, or come after day 30. Which do you prefer?"</button><button class="qopt" type="button">B · "Yes, I will work at the weekend"</button><button class="qopt" type="button">C · "No"</button><button class="qopt" type="button">D · "I will see what I can do"</button><p class="qwhy">The customer decides, and sees the price. &quot;I will see what I can do&quot; sounds like a yes to most people.</p></div><div class="quiz-q" data-answer="2"><p class="qtext">3 · Which is the best number for success at the clinic?</p><button class="qopt" type="button">A · The list has 12 columns</button><button class="qopt" type="button">B · The code has no errors</button><button class="qopt" type="button">C · Letters with missing details wait 5 days, not 11</button><button class="qopt" type="button">D · Everybody likes the new list</button><p class="qwhy">It is about the patient's wait, it comes from the clinic's log, and it can fail.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Job postings for forward deployed engineers: OpenAI, AWS, Anthropic</span><span class="note">Scoping, trade-offs and unclear requests appear in many of the 46 postings; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Interview guides: Aced, FDE Jobs, Design Gurus</span><span class="note">Describe a round in which you break down a vague request. Not official; read 2026-12-25</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Three guesses and many random runs</span><span class="note">Common methods for planning with uncertainty. Real tasks can also be late together, which this drill leaves out</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The tasks, guesses and savings are invented</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 2 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>Cut along the problem</b><span>Each piece shortens somebody's wait.</span></div><div class="cheat-item"><b>One number</b><span>From their log. It can fail.</span></div><div class="cheat-item"><b>What stays out</b><span>Write it down, and read it out loud.</span></div><div class="cheat-item"><b>Swap, do not add</b><span>The customer chooses between two things.</span></div><div class="cheat-item"><b>In use by day 20</b><span>Problems appear when people use it.</span></div><div class="cheat-item"><b>Say how sure you are</b><span>A date without a chance is a wish.</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>Build inside their walls. The plan is agreed. Now you need access to a customer's AWS account, and letters from an old system that changes its columns. Next, you ask for little, wait less, and account for every row.</p></div>
+<footer class="pagefoot"><span>Session 2 of 6 · learn-fde-playbook-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="01-find-the-real-problem.html">← Prev: Find the real problem</a> &nbsp;·&nbsp; <a href="03-build-inside-their-walls.html">Next: Build inside their walls →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/labs.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

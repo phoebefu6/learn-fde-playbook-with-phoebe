@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. Find a fault in a program you did not write, tell the customer what happened, and say no to a new wish on a bad day. Ends with a 25-minute repair drill.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The bad Tuesday - learn fde playbook with phoebe">
+<meta property="og:description" content="Session 4 of 6. Find a fault in a program you did not write, tell the customer what happened, and say no to a new wish on a bad day. Ends with a 25-minute repair drill.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-fde-playbook-with-phoebe/courses/04-the-bad-tuesday.html">
+<!-- social:end -->
+<title>Session 4 · The bad Tuesday - learn fde playbook with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-fde-playbook-with-phoebe</a> / Session 4 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">The FDE Playbook with Phoebe · Session 4 of 6</div>
+<h1>The bad <span class="accent">Tuesday</span></h1>
+<p class="sub">Something is wrong, people are angry, and you did not write the code. This session shows how to find the cause, repair it, and say the right three things.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced level</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · See, repair, explain</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">Tuesday, 2 February, 8:10. The front desk shows you a letter from January that is not on the morning list. You did not write the program that prints it. D. did, in January, and D. has left. You saved time and used it, with your better data. It worked every day, until now. It is your project, so it is your Tuesday.</p><div class="callout win"><p><strong>★ What you walk out with.</strong> A repaired program with a test, a list of what the fault touched, and a message that the customer can act on.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers finding a fault in code you did not write</span><h2>Do not repair yet</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">When people are angry, you want to change something quickly. If you change the program before you understand it, you have two unknown things in place of one.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five steps: see it yourself, make it small, find the cause, write a test and repair, and ask what else it touched.">
+<defs><filter id="sbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="sbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.sbH{font:800 13px Inter,sans-serif;fill:#1B2038}.sbS{font:400 12px Inter,sans-serif;fill:#1B2038}.sbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#sbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="64" width="148" height="72" rx="10" fill="#FFFFFF"/><rect x="198" y="64" width="148" height="72" rx="10" fill="#C3CCEA"/><rect x="366" y="64" width="148" height="72" rx="10" fill="#FFFFFF"/><rect x="534" y="64" width="148" height="72" rx="10" fill="#C3CCEA"/><rect x="702" y="64" width="148" height="72" rx="10" fill="#86DDB8"/><path d="M181 100 L195 100" marker-end="url(#sbAr)"/><path d="M349 100 L363 100" marker-end="url(#sbAr)"/><path d="M517 100 L531 100" marker-end="url(#sbAr)"/><path d="M685 100 L699 100" marker-end="url(#sbAr)"/></g>
+<text class="sbH" x="42" y="94">See it yourself</text><text class="sbS" x="42" y="116">their screen, their day</text><text class="sbH" x="210" y="94">Make it small</text><text class="sbS" x="210" y="116">two letters, not 48</text><text class="sbH" x="378" y="94">Find the cause</text><text class="sbS" x="378" y="116">say it in a sentence</text><text class="sbH" x="546" y="94">Test, then repair</text><text class="sbS" x="546" y="116">the test fails first</text><text class="sbH" x="714" y="94">What else?</text><text class="sbS" x="714" y="116">which days, who</text><text class="sbA" x="30" y="44">IN THIS ORDER</text><text class="sbS" x="30" y="172">The last step is the one the customer needs, and the one that is often forgotten.</text></svg><figcaption>🔍 Click to zoom - do not repair before you have seen it fail</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>See it with your own eyes<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Sit next to the person who found it. Same screen, same day, same letter. Ask: &quot;What did you expect to see?&quot; Half of the work is in that answer. &quot;It is broken&quot; becomes &quot;L-536 should be on the list, because it has waited for 8 days&quot;.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Read code that is not yours<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Do this</th><th>Why</th></tr><tr><td><strong>Run it before you read it</strong></td><td>You know what it does, not what it says</td></tr><tr><td><strong>Follow one letter through it</strong></td><td>You can ignore everything that this letter never touches</td></tr><tr><td><strong>Ask what changed</strong></td><td>The code did not. So was it the data, the date or the load?</td></tr><tr><td><strong>Trust the code, not the comment</strong></td><td>A comment can say &quot;oldest first&quot; for a year and be wrong</td></tr></table><p>Here, only the date changed. That is already a strong hint.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Be fair to the person before you<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>D. tested the program in January, and it worked. You might have done the same. Say &quot;the program compares dates as text&quot;, not &quot;D. made a mistake&quot;. One day, you are D.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers cause, test, damage</span><h2>It worked all January</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">The most difficult faults are not new. They are old, and they wait for the right day: the end of a month, a leap year, the first clinic with an accent in its name.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The old list puts 1 February before 6 January, because it compares the text and 01 comes before 06. The right list compares dates and starts with 6 January.">
+<defs><filter id="saSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="saAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.saH{font:800 13px Inter,sans-serif;fill:#1B2038}.saS{font:400 12px Inter,sans-serif;fill:#1B2038}.saA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#saSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="60" width="350" height="200" rx="10" fill="#FFFFFF"/><rect x="500" y="60" width="350" height="200" rx="10" fill="#E6F8F0"/><rect x="42" y="72" width="326" height="30" rx="10" fill="#C3CCEA"/><rect x="512" y="72" width="326" height="30" rx="10" fill="#86DDB8"/></g>
+<text class="saA" x="30" y="44">COMPARED AS TEXT</text><text class="saA" x="500" y="44">COMPARED AS DATES</text><text class="saH" x="56" y="92">oldest first?</text><text class="saH" x="526" y="92">oldest first</text><text class="saS" x="56" y="126">L-545</text><text class="saS" x="130" y="126">received 01/02/2027</text><text class="saS" x="56" y="154">L-546</text><text class="saS" x="130" y="154">received 01/02/2027</text><text class="saS" x="56" y="182">L-547</text><text class="saS" x="130" y="182">received 02/02/2027</text><text class="saS" x="56" y="210">L-548</text><text class="saS" x="130" y="210">received 02/02/2027</text><text class="saS" x="56" y="238">L-507</text><text class="saS" x="130" y="238">received 06/01/2027</text><text class="saS" x="526" y="126">L-507</text><text class="saS" x="600" y="126">received 06/01/2027</text><text class="saS" x="526" y="154">L-514</text><text class="saS" x="600" y="154">received 08/01/2027</text><text class="saS" x="526" y="182">L-524</text><text class="saS" x="600" y="182">received 15/01/2027</text><text class="saS" x="526" y="210">L-533</text><text class="saS" x="600" y="210">received 21/01/2027</text><text class="saS" x="526" y="238">L-536</text><text class="saS" x="600" y="238">received 25/01/2027</text><text class="saS" x="30" y="288">In January, every date ended in /01/2027, so both ways gave the same answer. The fault was there from the first day.</text></svg><figcaption>🔍 Click to zoom - the first five lines of the list on Tuesday, 2 February</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>A test before the repair<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Write the smallest test that shows the fault: one letter from 29 January and one from 1 February. Watch it fail. Repair the program, and watch it pass. Without the first step, you do not know if your test tests anything.</p><p>Then check that the good days in January still give the same list.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Then ask what else it touched<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>The repair helps tomorrow. The customer also needs yesterday. Run the old and the new program for every day since it was first used, and compare.</p><p>Now you can say: &quot;Two days were wrong, 1 and 2 February. Four letters were left out today. Nothing before that.&quot; This sentence calms people more than any apology.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>The smallest change<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>You will see ten things that you would write differently. Leave them. On a bad day, change one line, so that everybody can see what you did. Write the other nine down for a quiet day.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers bad news, and a no</span><h2>What they hear</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">An angry customer is still talking to you. That is good news. They want to know three things: how bad is it, what do I do now, and when do I hear from you again?</p>
+<p><strong>Try it.</strong> Four people speak to you before 10 o'clock. Choose your replies.</p>
+<div class="lp-box" id="angry-lab"></div>
+<details class="card" open><summary><span class="mode live">Live</span>The message<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><div class='prompt-box good'><span class='label'>★ Four sentences, no computer words</span>Since 1 February, the call list has left out 4 letters. The cause is found and
+repaired. Please call these four first today: L-536, L-537, L-539 and L-540.
+You can use the list again now. I have added a check that runs every morning,
+and I will write again at 16:00 to say if everything is still right.</div><p>It has a number, a start date, something to do, and a time. Send it before you know everything. Then keep the promise at 16:00, even if there is nothing new.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>A no that leaves a door open<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>First the reason, then what is possible, then a question: &quot;Not by Friday, because the list has to be right first. It could replace the message to doctors. Which one matters more to you?&quot;</p><p>Do not say yes in order to end the conversation. On Friday, you will have it again.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Bad news that is not about a fault<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Sometimes the news is that a project will not work. <a href="https://phoebefu6.github.io/learn-ai-consulting-with-phoebe/">AI + Consulting ↗</a> covers that conversation.</p></div></details></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>Repair a program that somebody else wrote</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">The front desk says that an old letter is missing from today's call list. You get the program, 48 letters and no explanation. Find out why, repair it, and write to the customer. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="4" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>See it fail (4 min).</strong> In <code>starter/session-04</code>, run the program for a good day and for the bad one. Compare the first lines. Then open <code>daily_list.py</code>, and say the cause in one sentence before you change anything.</p><div class="prompt-box good"><span class="label">★ Two days</span>cd starter/session-04
+python3 daily_list.py 29/01/2027
+python3 daily_list.py 02/02/2027</div></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because your functions are empty.</p><div class="prompt-box good"><span class="label">★ In the same folder</span>python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code> (15 min).</strong> Leave <code>daily_list.py</code> as it is. You need the old version to find out what it did wrong.</p><div class="prompt-box good"><span class="label">★ The five functions</span>read_day(text)                     a real date
+call_list(letters, today)          the repaired version
+left_out(letters, today)           on the right list, but not on the old one
+bad_days(letters, first, last)     every day with a wrong list
+check_message(text, facts)         what is missing in a message</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code>. Since when was the list wrong? Which letter do you call first?</p><div class="prompt-box good"><span class="label">★ What you should see</span>the old list            the right list
+L-545  01/02/2027       L-507  06/01/2027
+L-546  01/02/2027       L-514  08/01/2027
+L-547  02/02/2027       L-524  15/01/2027
+L-548  02/02/2027       L-533  21/01/2027
+L-507  06/01/2027       L-536  25/01/2027
+L-514  08/01/2027       L-537  26/01/2027
+L-524  15/01/2027       L-539  27/01/2027
+L-533  21/01/2027       L-540  27/01/2027
+
+01/02/2027: left out 2: L-539, L-540
+02/02/2027: left out 4: L-536, L-537, L-539, L-540
+
+call first: L-536, waiting 8 days for: blood test result</div></div><div class="step"><p><strong>Write the message (4 min).</strong> Write to the clinic manager in <code>message.txt</code>, in fewer than 80 words. Then let your own function read it. An empty list means: ready to send. Stop the timer.</p><div class="prompt-box good"><span class="label">★ Check your message</span>python3 -c "import drill; print(drill.check_message(open('message.txt').read(), {'letters': 4, 'since': '1 February', 'next': '16:00'}))"</div></div></div>
+<div class="callout tip"><p><strong>The cause, in one sentence.</strong> "The program compares dates as text, so 01/02 comes before 06/01, and since 1 February the newest letters push old ones off the list."</p></div><div class="callout tip"><p><strong>What the function cannot check.</strong> Your message can pass and still sound cold. Read it out loud once, and imagine that you are the person at the front desk. Would you know what to do in the next ten minutes?</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def read_day(text: str) -&gt; date:
+    """"02/02/2027" is 2 February 2027."""
+    return datetime.strptime(text, "%d/%m/%Y").date()
+
+
+def call_list(letters: list[dict], today: str) -&gt; list[dict]:
+    """The repaired version of daily_list.call_list. Same input, same shape of answer, same number of lines.
+
+    Start with a copy of the old one, and change as little as you can. You may use daily_list.is_open.
+    """
+    waiting = [letter for letter in letters if daily_list.is_open(letter, today)]
+    waiting.sort(key=lambda letter: (read_day(letter["received"]), letter["id"]))
+    return waiting[:daily_list.LINES]
+
+
+def left_out(letters: list[dict], today: str) -&gt; list[str]:
+    """IDs that belong on today's list, but were not on the old one. Keep the order of the right list."""
+    shown = {letter["id"] for letter in daily_list.call_list(letters, today)}
+    return [letter["id"] for letter in call_list(letters, today) if letter["id"] not in shown]
+
+
+def bad_days(letters: list[dict], first: str, last: str) -&gt; dict[str, list[str]]:
+    """{day: IDs that were left out} for each day from first to last. Only the days when something was left out."""
+    day, found = read_day(first), {}
+    while day &lt;= read_day(last):
+        text = day.strftime("%d/%m/%Y")
+        lost = left_out(letters, text)
+        if lost:
+            found[text] = lost
+        day += timedelta(days=1)
+    return found
+
+
+def check_message(text: str, facts: dict) -&gt; list[str]:
+    """What is wrong with a message to the customer. An empty list means: ready to send.
+
+    facts: {"letters": 3, "since": "1 February", "next": "16:00"}. Check in this order, ignoring upper and lower case:
+    "say how many letters", "say since when", "say when you will write again": the value from facts is not in the text.
+    "too long": more than 80 words. "no computer words": it contains one of bug, sort, string, code, function.
+    """
+    low, problems = text.lower(), []
+    for key, what in (("letters", "say how many letters"), ("since", "say since when"), ("next", "say when you will write again")):
+        if str(facts[key]).lower() not in low:
+            problems.append(what)
+    if len(text.split()) &gt; 80:
+        problems.append("too long")
+    if any(word.strip(".,:;!?\"'()") in {"bug", "sort", "string", "code", "function"} for word in low.split()):
+        problems.append("no computer words")
+    return problems</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: the check that runs every morning<span class="mini">10 min</span><span class="caret">▶</span></summary><div class="body"><p>Write <code>looks_wrong(shown, letters, today)</code>. It gets the printed list and all letters. It returns a reason if an open letter that is not on the list is older than one that is.</p><p>This check does not know how the program sorts. That is its strength: it would have caught this fault, and also the next one.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 5</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Do it once with an AI assistant.</strong> Give it the program and the complaint. Does it only repair the line, or does it also ask since when the list has been wrong?</li><li><strong>Find an old message</strong> in which you told somebody about a problem. Did it say how bad, what to do, and when you would write again? Write it once more.</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 4 in your passport.</p><div class="quiz-q" data-answer="2"><p class="qtext">1 · A program that has worked for a month is suddenly wrong. Nobody changed the code. What do you ask first?</p><button class="qopt" type="button">A · Who wrote it?</button><button class="qopt" type="button">B · Can we write it again from the beginning?</button><button class="qopt" type="button">C · What else changed: the data, the date, the load?</button><button class="qopt" type="button">D · Is the computer broken?</button><p class="qwhy">Old code fails when something around it changes. Here it was the first day of a new month.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">2 · You repaired the fault. What is still missing before you tell the customer that it is over?</p><button class="qopt" type="button">A · Which days were wrong, and which letters were left out</button><button class="qopt" type="button">B · A new design for the program</button><button class="qopt" type="button">C · The name of the person who caused it</button><button class="qopt" type="button">D · A longer apology</button><p class="qwhy">The repair changes tomorrow. Four letters still have to be called today.</p></div><div class="quiz-q" data-answer="1"><p class="qtext">3 · "Can we still use the list?" You do not know yet. What do you say?</p><button class="qopt" type="button">A · "I think so"</button><button class="qopt" type="button">B · "Please work from paper until 12:00. I will tell you then"</button><button class="qopt" type="button">C · "Yes"</button><button class="qopt" type="button">D · "That depends on many things"</button><p class="qwhy">It is honest, it gives them something to do, and it has a time. If you guess and you are wrong, the next answer is worth nothing.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Interview guides: Aced, FDE Jobs, Design Gurus</span><span class="note">One describes a 45-minute conversation with a difficult customer. Not official; read 2026-12-25</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Finding a fault step by step</span><span class="note">Common practice in software teams: see it, make it small, test, repair</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Runbooks, drills and reports after a failure</span><span class="note">See <a href="https://phoebefu6.github.io/learn-runbooks-postmortems-with-phoebe/">Runbooks and Postmortems ↗</a></span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The program, the letters and the conversation are invented</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 4 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>See it first</b><span>Same screen, same day, same letter.</span></div><div class="cheat-item"><b>What changed?</b><span>If not the code, then the data or the date.</span></div><div class="cheat-item"><b>Test, then repair</b><span>Watch the test fail once.</span></div><div class="cheat-item"><b>What else?</b><span>Which days, how many, who.</span></div><div class="cheat-item"><b>Three answers</b><span>How bad, what now, when again.</span></div><div class="cheat-item"><b>A no with a choice</b><span>Reason, what is possible, a question.</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>Leave it running. The list is right again, and another clinic wants it. In nine days you will be at a different customer. Next, you make the same code serve both clinics, and hand it to somebody who did not build it.</p></div>
+<footer class="pagefoot"><span>Session 4 of 6 · learn-fde-playbook-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="03-build-inside-their-walls.html">← Prev: Build inside their walls</a> &nbsp;·&nbsp; <a href="05-leave-it-running.html">Next: Leave it running →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/labs.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

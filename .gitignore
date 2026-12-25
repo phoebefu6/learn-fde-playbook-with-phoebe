@@ -1,0 +1,8 @@
+__pycache__/
+.DS_Store
+.aws-sam/
+samconfig.toml
+lab/web/config.json
+lab/results.json
+lab/knowledge/files/
+lab/app/packaged.yaml

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 3 of 6. Work in a customer's AWS account with little access, keep their data where it is, and import from an old system that changes. Ends with a 25-minute Python drill.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Build inside their walls - learn fde playbook with phoebe">
+<meta property="og:description" content="Session 3 of 6. Work in a customer's AWS account with little access, keep their data where it is, and import from an old system that changes. Ends with a 25-minute Python drill.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-fde-playbook-with-phoebe/courses/03-build-inside-their-walls.html">
+<!-- social:end -->
+<title>Session 3 · Build inside their walls - learn fde playbook with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-fde-playbook-with-phoebe</a> / Session 3 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">The FDE Playbook with Phoebe · Session 3 of 6</div>
+<h1>Build inside <span class="accent">their walls</span></h1>
+<p class="sub">The app now has to run in the customer's own account, next to everything that matters to them. This session shows how to ask for little, keep data in place, and import from an old system.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced level</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · Ask, protect, import</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">Day 6. Until now, everything happened on your laptop. Now the app has to run in Brackenhall's own AWS account, next to payroll and patient records. The IT manager has never met you. And the old letter system can do one thing only: write a file each morning. On Tuesday, the columns had other names.</p><div class="callout win"><p><strong>★ What you walk out with.</strong> A request for access that IT can approve quickly, and a tested import that accounts for every row, even the ones it refuses.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers access to a customer's account</span><h2>Ask for little</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">For IT, you are a stranger who wants a key to the building. Every question they ask is a fair one. So answer the questions before they come. You wait less, and you have less to be afraid of.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Above: a saved key on your laptop opens the customer's whole account, for as long as it exists. Below: you take on a role for one hour, and the role opens one app only.">
+<defs><filter id="saSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="saAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.saH{font:800 13px Inter,sans-serif;fill:#1B2038}.saS{font:400 12px Inter,sans-serif;fill:#1B2038}.saA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#saSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="56" width="160" height="64" rx="10" fill="#FFFFFF"/><rect x="300" y="56" width="190" height="64" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><rect x="620" y="56" width="230" height="64" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><rect x="30" y="190" width="160" height="64" rx="10" fill="#FFFFFF"/><rect x="300" y="190" width="190" height="64" rx="10" fill="#C3CCEA"/><rect x="620" y="190" width="230" height="64" rx="10" fill="#86DDB8"/><path d="M194 88 L295 88" marker-end="url(#saAr)"/><path d="M494 88 L615 88" marker-end="url(#saAr)"/><path d="M194 222 L295 222" marker-end="url(#saAr)"/><path d="M494 222 L615 222" marker-end="url(#saAr)"/></g>
+<text class="saA" x="30" y="40">A SAVED KEY</text><text class="saH" x="46" y="84">Your laptop</text><text class="saS" x="46" y="104">key in a file</text><text class="saH" x="316" y="84">No end date</text><text class="saS" x="316" y="104">works until it is deleted</text><text class="saH" x="636" y="84">Payroll, records, letters</text><text class="saS" x="636" y="104">everything the key may open</text><text class="saA" x="30" y="174">A ROLE</text><text class="saH" x="46" y="218">Your laptop</text><text class="saS" x="46" y="238">nothing saved</text><text class="saH" x="316" y="218">brackenhall-guest</text><text class="saS" x="316" y="238">for one hour, then again</text><text class="saH" x="636" y="218">The letters app</text><text class="saS" x="636" y="238">and nothing else</text><text class="saS" x="30" y="286">The customer can switch off the role on your last day, without asking you.</text></svg><figcaption>🔍 Click to zoom - the same work, with much less to lose</figcaption></figure>
+<p><strong>Try it.</strong> This is a first request that many engineers would send. How long do you wait? Change it.</p>
+<div class="lp-box" id="access-lab"></div>
+<details class="card" open><summary><span class="mode live">Live</span>A request that IT can approve<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><div class='prompt-box good'><span class='label'>★ Seven lines</span>I will put one small app into your AWS account: it reads letter exports
+and makes a daily list.
+I need:      a role that can deploy this one app, and nothing else
+I do not need: other systems, payroll, or real letters on my laptop
+It ends:     on day 30, or when you switch it off
+I can start: when you say yes. Until then I work with invented letters
+May I show you the list of permissions? It fits on one page.</div><p>Send it on day 1, not on day 6. IT works on it while you find the real problem.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Two companies, two accounts<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>In AWS, the customer creates a <strong>role</strong> that your company's account may use. You get temporary credentials each time, and there is no key to lose.</p><p>AWS recommends an <strong>external ID</strong> for this. Your company makes it, a different one for each customer, and the customer writes it into the role. It is not a secret. It stops a mix-up in which one customer of yours could reach the account of another through you.</p><p>You use one in the AWS lab. <a href="https://phoebefu6.github.io/learn-cross-account-data-sharing-with-phoebe/">Cross-Account Data Sharing ↗</a> goes deeper.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>When something is refused<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Read the message. It usually names the action and who tried it. Then ask for exactly that action, on exactly that resource, and say what you need it for.</p><p>&quot;It does not work, can I have admin?&quot; is quicker to write. But it tells IT that you do not know what your app does.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers data that must not leave</span><h2>Leave the letters where they are</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">A referral letter says who is ill, and with what. You need to know the shape of a letter to build the app. You almost never need to know whose it is.</p>
+<details class="card" open><summary><span class="mode live">Live</span>Four places where data leaks out<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Place</th><th>What happens</th><th>Do this</th></tr><tr><td><strong>Your laptop</strong></td><td>&quot;Just one file, for testing&quot;</td><td>Invent 40 letters with the same mistakes</td></tr><tr><td><strong>The log</strong></td><td>The program prints the row that failed</td><td>Print the line number and the reason</td></tr><tr><td><strong>A chat or a ticket</strong></td><td>A screenshot with a name in it</td><td>Describe it, or use an invented letter</td></tr><tr><td><strong>An AI tool</strong></td><td>You paste a letter to ask about its format</td><td>Paste the header only, and only into a tool that the clinic allows</td></tr></table></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Whoever changes the code can reach the data<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>You cannot read the letters. But your program can, and you write the program. So the limit on your own role is not the whole answer.</p><p>Say this to IT before they find it. Offer that somebody at the clinic reads each change before it goes live, and that all changes are recorded.</p></div></details>
+<div class="callout example"><span class="ex-pill">Real world</span><p><strong>Invented letters need real mistakes.</strong> Clean test data tests nothing. Ask the front desk for the five strangest things they have ever seen in a letter. Then put all five into your invented file.</p></div>
+<details class="card"><summary><span class="mode self">Self-study</span>Who may decide?<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>At a real clinic, there is a person responsible for privacy, and there are laws. They differ from country to country. You do not decide this, and the operations manager may not be able to either. Ask who does, in the first week.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers imports from an old system</span><h2>Every row has to end somewhere</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">The old system will not change for you. It repeats rows, renames columns and writes 31 February. An import that stops at the first problem is useless. One that silently skips problems is worse, because a patient is missing and nobody knows.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monday's file has 32 rows. 26 are new letters, 3 are copies, and 3 are refused with a reason. 26 plus 3 plus 3 is 32, so no row is lost.">
+<defs><filter id="sbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="sbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.sbH{font:800 13px Inter,sans-serif;fill:#1B2038}.sbS{font:400 12px Inter,sans-serif;fill:#1B2038}.sbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#sbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="90" width="150" height="70" rx="10" fill="#FFFFFF"/><rect x="330" y="36" width="220" height="50" rx="10" fill="#86DDB8"/><rect x="330" y="100" width="220" height="50" rx="10" fill="#C3CCEA"/><rect x="330" y="164" width="220" height="50" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><path d="M184 112 L325 64" marker-end="url(#sbAr)"/><path d="M184 125 L325 125" marker-end="url(#sbAr)"/><path d="M184 138 L325 188" marker-end="url(#sbAr)"/></g>
+<text class="sbH" x="46" y="120">Monday's file</text><text class="sbS" x="46" y="140">32 rows</text><text class="sbH" x="346" y="66">26 new letters</text><text class="sbH" x="346" y="130">3 copies, changed nothing</text><text class="sbH" x="346" y="194">3 refused</text><text class="sbS" x="570" y="186">line 7: no patient number</text><text class="sbS" x="570" y="204">line 16: bad date</text><text class="sbS" x="570" y="222">line 24: bad letter number</text><text class="sbA" x="570" y="66">26 + 3 + 3 = 32</text></svg><figcaption>🔍 Click to zoom - every row ends in one of these boxes, and the numbers must add up</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>Three rules for an import<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Rule</th><th>Because</th></tr><tr><td><strong>Run it twice, and nothing changes</strong></td><td>Files come twice. A person presses the button again</td></tr><tr><td><strong>Count: new + changed + same + refused = rows</strong></td><td>If a row is lost, you see it on the same day</td></tr><tr><td><strong>Unknown column? Refuse the whole file</strong></td><td>If you guess, you may put a phone number where the date should be</td></tr></table><p>Refusing a file is not a failure. It is a message on Wednesday morning, not a wrong list for three weeks.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Who reads the refused rows?<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>A list of refused rows helps only if somebody reads it. Ask on day 6: &quot;When three letters cannot be read, who corrects them, and by when?&quot; Write the name into the plan.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Which copy is the right one?<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>The same letter can arrive with different content. The later change wins, not the later file. Compare dates as dates. As text, 01/02 is smaller than 09/01, although February comes after January. Remember this one. It comes back in session 4.</p></div></details></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>Import from a system that changes</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">You get three exports from the old letter system: Monday, Tuesday and Wednesday. Each has other columns. Import what you can, refuse what you must, and account for every row. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="3" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>Look before you code (3 min).</strong> Open <code>monday.csv</code> and <code>tuesday.csv</code> in <code>starter/session-03</code>. Find four differences between the two first lines. Then find a letter that is in Monday's file twice.</p><div class="prompt-box good"><span class="label">★ The first line of each file</span>Letter No,Patient No,Received,Wants,Missing,Changed
+Received;Reference;Patient No;Changed;Wants;Fax;Missing
+Received;Reference;Changed;Wants;Fax;Missing</div></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-03
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code>, one function at a time (17 min).</strong> <code>save</code> needs the most care. It must be safe to run the same file twice.</p><div class="prompt-box good"><span class="label">★ The five functions</span>find_columns(header)       our name: position, or stop with a clear reason
+read_date(text)            a date, or None
+problem(letter)            why it cannot be used, or None
+read_export(text)          good letters, and refused rows with line numbers
+save(store, letters)       new, updated, same, older</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code>. Tuesday's file runs twice on purpose. For each file, check that the numbers add up to the rows.</p><div class="prompt-box good"><span class="label">★ What you should see</span>monday.csv     32 rows: 26 new, 0 updated, 3 same, 0 older, 3 refused
+              line 7: no patient number
+              line 16: bad date
+              line 24: bad letter number
+tuesday.csv    31 rows: 12 new, 3 updated, 14 same, 1 older, 1 refused
+              line 27: bad date
+tuesday.csv    31 rows: 0 new, 0 updated, 29 same, 1 older, 1 refused
+              line 27: bad date
+wednesday.csv   1 rows: file refused, no column for: patient
+
+38 letters, 11 with something missing</div></div><div class="step"><p><strong>Write to the front desk (3 min).</strong> Three rows on Monday could not be used, and the whole file on Wednesday. Say what you need, from whom, and by when. Do not send a patient number. Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good message.</strong> "Good morning. Monday's file had 32 rows, and 29 were fine. Three need a person: line 7 has no patient number, line 16 has the date 31 February, and in line 24 the letter number is not complete. Could you correct them in the old system by tomorrow? They will come with the next file. Wednesday's file has no patient numbers at all, so I did not use it. I am asking the supplier why."</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def find_columns(header: list[str]) -&gt; dict[str, int]:
+    """{our name: position} for every field. Ignore spaces around a name, and upper and lower case.
+
+    If a field is not there, raise ValueError("no column for: patient"). With several, list them: "patient, wants".
+    Extra columns do not matter.
+    """
+    names = [name.strip().lower() for name in header]
+    found = {field: names.index(name) for field, known in COLUMNS.items() for name in known if name in names}
+    lost = [field for field in COLUMNS if field not in found]
+    if lost:
+        raise ValueError("no column for: " + ", ".join(lost))
+    return found
+
+
+def read_date(text: str) -&gt; date | None:
+    """"05/01/2027" is 5 January 2027. None if it is not a real date."""
+    try:
+        return datetime.strptime(text.strip(), "%d/%m/%Y").date()
+    except ValueError:
+        return None
+
+
+def problem(letter: dict) -&gt; str | None:
+    """Why this letter cannot be used, or None. Check in this order.
+
+    "bad letter number" (it must be L- and three digits), "no patient number", "bad date" (received or changed).
+    The reason must not contain anything from the letter.
+    """
+    if not re.fullmatch(r"L-\d{3}", letter["id"]):
+        return "bad letter number"
+    if not letter["patient"]:
+        return "no patient number"
+    if not read_date(letter["received"]) or not read_date(letter["changed"]):
+        return "bad date"
+    return None
+
+
+def read_export(text: str) -&gt; tuple[list[dict], list[tuple]]:
+    """(good letters, refused rows). A refused row is (line number, reason). The header is line 1.
+
+    The fields are separated by ; if there is one in the header, otherwise by a comma. Each letter is a dict with our
+    names as keys, and no spaces around the values.
+    """
+    lines = text.splitlines()
+    rows = list(csv.reader(lines, delimiter=";" if ";" in lines[0] else ","))
+    where, good, refused = find_columns(rows[0]), [], []
+    for number, row in enumerate(rows[1:], start=2):
+        letter = {field: row[at].strip() if at &lt; len(row) else "" for field, at in where.items()}
+        reason = problem(letter)
+        if reason:
+            refused.append((number, reason))
+        else:
+            good.append(letter)
+    return good, refused
+
+
+def save(store: dict, letters: list[dict]) -&gt; dict[str, int]:
+    """Put letters into store, {id: letter}. Return {"new": .., "updated": .., "same": .., "older": ..}.
+
+    Same letter again: "same". A later "changed" date replaces what we have: "updated". An earlier one, or the same
+    date with other content, does not: "older". Running the same file twice must change nothing.
+    """
+    counts = {"new": 0, "updated": 0, "same": 0, "older": 0}
+    for letter in letters:
+        have = store.get(letter["id"])
+        if have == letter:
+            counts["same"] += 1
+        elif have and read_date(letter["changed"]) &lt;= read_date(have["changed"]):
+            counts["older"] += 1
+        else:
+            counts["updated" if have else "new"] += 1
+            store[letter["id"]] = letter
+    return counts</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: a warning before it breaks<span class="mini">10 min</span><span class="caret">▶</span></summary><div class="body"><p>On Monday, 3 of 32 rows were refused. What if it is 15 tomorrow? Write <code>too_many(history, today)</code>. It gets the refused share of the last days and of today, and says whether a person should look before the list is used.</p><p>Test it with a quiet week, a bad day, and the very first day, when there is no history.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 4</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Do it once with an AI assistant.</strong> Then look at its report of refused rows. Does it print something from a letter?</li><li><strong>Write a seven-line request for access</strong> to a system at your work. Show it to somebody in IT, and ask what they would ask next.</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 3 in your passport.</p><div class="quiz-q" data-answer="1"><p class="qtext">1 · IT offers you an admin key, "so that you do not have to ask again". What do you say?</p><button class="qopt" type="button">A · Thank you, that is faster</button><button class="qopt" type="button">B · Thank you, but please give me a role for this one app</button><button class="qopt" type="button">C · I will take it and delete it later</button><button class="qopt" type="button">D · I only need it on Fridays</button><p class="qwhy">If that key is lost, everything is open. With a small role, you also have less to explain when something goes wrong in their account.</p></div><div class="quiz-q" data-answer="3"><p class="qtext">2 · An export has a column that you do not know, and the patient number is missing. What should the import do?</p><button class="qopt" type="button">A · Use the unknown column as the patient number</button><button class="qopt" type="button">B · Import the rest without patient numbers</button><button class="qopt" type="button">C · Stop for ever</button><button class="qopt" type="button">D · Refuse the file, name the missing column, and tell a person</button><p class="qwhy">A guess can connect a letter with the wrong patient. A clear refusal costs one phone call.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">3 · Which line may go into the log?</p><button class="qopt" type="button">A · line 16: bad date</button><button class="qopt" type="button">B · L-414, P20451, knee scan: bad date</button><button class="qopt" type="button">C · The full row, but only for errors</button><button class="qopt" type="button">D · The patient's name, but not the illness</button><p class="qwhy">The line number is enough to find the row in the file, for those who may open it. Everything else is private.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS IAM guide: access for third parties, best practices</span><span class="note">Roles with temporary credentials, only the access that is needed, the external ID; read 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Job postings for forward deployed engineers</span><span class="note">Production and work with the customer's own systems; read 2026-12-25</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Privacy law for health data</span><span class="note">Differs by country. Only the question "who decides?" is used here. This is not legal advice</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The files, letters and answers from IT are invented</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 3 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>Ask on day 1</b><span>Access takes days. Do other work meanwhile.</span></div><div class="cheat-item"><b>A role, not a key</b><span>For an hour, for one app, with an end.</span></div><div class="cheat-item"><b>Exact requests</b><span>This action, this resource, for this reason.</span></div><div class="cheat-item"><b>No real data on your laptop</b><span>Invented letters, with real mistakes.</span></div><div class="cheat-item"><b>Every row counts</b><span>New + changed + same + refused = rows.</span></div><div class="cheat-item"><b>Safe to run twice</b><span>Files come again. Nothing may change.</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>The bad Tuesday. The list works, and the front desk uses it every morning. Then February begins, a letter is missing, and people are angry. Next, you find the cause in a program that somebody else wrote.</p></div>
+<footer class="pagefoot"><span>Session 3 of 6 · learn-fde-playbook-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="02-cut-it-to-30-days.html">← Prev: Cut it to 30 days</a> &nbsp;·&nbsp; <a href="04-the-bad-tuesday.html">Next: The bad Tuesday →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/labs.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
